@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stance Cars | Built Low. Built Right.</title>
+<style>
+:root{--bg:#f3efe8;--surface:#fffdf9;--text:#16130f;--muted:#6a645b;--brand:#d62828;--line:#d9d2c5;--ink:#16130f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--surface:#1d1a15;--text:#f3efe8;--muted:#a39b8d;--line:#332e26;--ink:#f3efe8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15130f;--surface:#1d1a15;--text:#f3efe8;--muted:#a39b8d;--line:#332e26;--ink:#f3efe8;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.1}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:1.5rem;color:var(--text);text-decoration:none}
+.logo i{color:var(--brand)}
+.links{display:flex;gap:26px;list-style:none;padding:0}
+.links a{color:var(--text);text-decoration:none;font-size:.9rem;text-transform:uppercase;letter-spacing:.1em;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.active{border-color:var(--brand)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:90px 0 70px}
+.tag{color:var(--brand);text-transform:uppercase;letter-spacing:.2em;font-size:.8rem;font-weight:700}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5rem);margin:16px 0 20px}
+.hero h1 i{color:var(--brand)}
+.hero p{color:var(--muted);max-width:480px;margin-bottom:28px;font-size:1.1rem}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:14px 28px;text-decoration:none;font-weight:700;border:2px solid var(--ink);cursor:pointer;font-size:.95rem;text-transform:uppercase;letter-spacing:.08em;transition:.2s}
+.btn:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.out{background:transparent;color:var(--text);margin-left:10px}
+.btn.out:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plate{background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:46px 20px;text-align:center;box-shadow:10px 10px 0 var(--brand)}
+.plate .car{font-size:5.5rem;line-height:1}
+.plate .num{display:inline-block;margin-top:18px;border:2px solid var(--ink);border-radius:6px;padding:4px 18px;font:700 1.6rem/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em}
+.strip{border-block:1px solid var(--line);background:var(--surface)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.strip div{padding:28px 10px;border-right:1px solid var(--line)}
+.strip div:last-child{border:0}
+.strip b{display:block;font:700 2.2rem Georgia,serif;color:var(--brand)}
+.strip span{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+section{padding:90px 0}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.head .n{font:700 1rem ui-monospace,Menlo,monospace;color:var(--brand)}
+.head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.cols p{color:var(--muted);margin-bottom:14px}
+.vals{display:grid;gap:14px}
+.val{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--brand);padding:18px 20px}
+.val b{display:block;font-family:Georgia,serif;font-size:1.15rem}
+.val span{color:var(--muted);font-size:.93rem}
+.acc{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line)}
+.q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;color:var(--text);font:700 1.35rem Georgia,serif;padding:22px 0;cursor:pointer;text-align:left}
+.q::after{content:"+";font:400 1.8rem system-ui;color:var(--brand);transition:.25s}
+.item.open .q::after{transform:rotate(45deg)}
+.a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.a p{color:var(--muted);padding:0 0 22px;max-width:640px}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink)}
+.loc .info{padding:36px;background:var(--surface)}
+.loc .info p{margin:10px 0}
+.loc .map{min-height:300px;display:grid;place-items:center;text-align:center;padding:20px;background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 36px),var(--bg)}
+.map .pin{font-size:3rem}
+form{display:grid;gap:14px}
+label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--ink);background:var(--surface);color:var(--text);font:inherit;margin-top:5px;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--brand);outline-offset:1px}
+.err{color:var(--brand);font-size:.8rem;min-height:1em;display:block}
+#ok{display:none;background:#2b8a3e;color:#fff;padding:14px}
+.cinfo p{margin:12px 0;color:var(--muted)}
+.cinfo h3{font-size:1.8rem;margin-bottom:14px;color:var(--text)}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:28px 0;font-size:.88rem}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:780px){
+.burger{display:block}
+.links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:8px 22px 18px;border-bottom:1px solid var(--line)}
+.links.open{display:flex}
+.links a{display:block;padding:12px 0}
+.hero,.cols,.loc{grid-template-columns:1fr}
+.hero{padding:60px 0 50px}
+.strip .wrap{grid-template-columns:1fr 1fr}
+.strip div:nth-child(2){border-right:0}
+.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.btn.out{margin:12px 0 0}
+section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+<a class="logo" href="#home">Stance<i>.</i>Cars</a>
+<button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+<ul class="links" id="links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#location">Find Us</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav></div></header>
+
+<main>
+<section id="home" style="padding:0">
+<div class="wrap hero">
+<div>
+<span class="tag">Custom cars · Fitment · Sales</span>
+<h1>Built low.<br>Built <i>right.</i></h1>
+<p>Stance Cars is where enthusiasts buy, build and perfect their cars, with clean fitment and honest workmanship.</p>
+<a class="btn" href="#contact">Start your build</a>
+<a class="btn out" href="#services">What we do</a>
+</div>
+<div class="plate reveal"><div class="car">🏎️</div><div class="num">STANCE 01</div></div>
+</div>
+<div class="strip"><div class="wrap">
+<div><b data-count="300">0</b><span>Builds</span></div>
+<div><b data-count="50">0</b><span>Cars in stock</span></div>
+<div><b data-count="10">0</b><span>Years</span></div>
+<div><b data-count="100">0</b><span>% Passion</span></div>
+</div></div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="head reveal"><span class="n">01</span><h2>About us</h2></div>
+<div class="cols">
+<div class="reveal">
+<p>Stance Cars started as a few friends who couldn’t find a shop that got the details right. So we built one.</p>
+<p>Today we sell quality cars and customise them for people who care how their car looks, sits and drives. From a subtle drop to a full show build, we treat every car like our own.</p>
+</div>
+<div class="vals reveal">
+<div class="val"><b>Fitment obsessed</b><span>Millimetres matter. We get offsets, camber and height spot on.</span></div>
+<div class="val"><b>Honest advice</b><span>We tell you what works, what doesn’t and what it costs.</span></div>
+<div class="val"><b>Built to last</b><span>Quality parts and proper installs, not shortcuts.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services" class="alt" style="background:var(--surface)">
+<div class="wrap">
+<div class="head reveal"><span class="n">02</span><h2>Services</h2></div>
+<div class="acc reveal" id="acc">
+<div class="item open"><button class="q">Car sales</button><div class="a"><p>Hand-picked pre-owned and enthusiast cars, inspected and ready for the road or your next project. Trade-ins and finance options available.</p></div></div>
+<div class="item"><button class="q">Lowering &amp; suspension</button><div class="a"><p>Coilovers, lowering springs and air suspension supplied and installed, with proper alignment and a setup that still drives well.</p></div></div>
+<div class="item"><button class="q">Wheels &amp; fitment</button><div class="a"><p>Custom wheels, tyres, spacers and camber adjustments sized for the perfect flush look on your exact car.</p></div></div>
+<div class="item"><button class="q">Detailing &amp; protection</button><div class="a"><p>Paint correction, ceramic coating and wraps to keep your build looking show-ready.</p></div></div>
+<div class="item"><button class="q">Performance upgrades</button><div class="a"><p>Exhausts, intakes and tuning so the car goes as good as it looks.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="location">
+<div class="wrap">
+<div class="head reveal"><span class="n">03</span><h2>Find us</h2></div>
+<div class="loc reveal">
+<div class="info">
+<h3 style="margin-bottom:12px">Showroom &amp; workshop</h3>
+<p><b>Address:</b> 123 Example Street, Your City, South Africa</p>
+<p><b>Hours:</b> Mon–Fri 08:00–17:30<br>Sat 09:00–14:00</p>
+<p><b>Phone:</b> 0663922273</p>
+<p><b>Email:</b> mutshidziherold0015@gmail.com</p>
+<a class="btn" id="mapBtn" target="_blank" rel="noopener" href="#" style="margin-top:14px">Get directions</a>
+</div>
+<div class="map"><div><div class="pin">📍</div><b style="font-family:Georgia,serif;font-size:1.3rem">Stance Cars</b></div></div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="background:var(--surface)">
+<div class="wrap">
+<div class="head reveal"><span class="n">04</span><h2>Contact</h2></div>
+<div class="cols" style="align-items:start">
+<div class="cinfo reveal">
+<h3>Tell us about your car.</h3>
+<p>Looking to buy, lower, refit or detail? Send us a message and we’ll come back to you.</p>
+<p>📞 0663922273</p>
+<p>✉️ mutshidziherold0015@gmail.com</p>
+<p>📍 193 , Johannesburg</p>
+</div>
+<form id="form" class="reveal" novalidate>
+<div><label for="name">Name</label><input id="name"><span class="err"></span></div>
+<div><label for="email">Email</label><input id="email" type="email"><span class="err"></span></div>
+<div><label for="phone">Phone (optional)</label><input id="phone" type="tel"><span class="err"></span></div>
+<div><label for="svc">Interested in</label><select id="svc"><option>Buying a car</option><option>Lowering &amp; suspension</option><option>Wheels &amp; fitment</option><option>Detailing</option><option>Performance upgrades</option></select></div>
+<div><label for="msg">Message</label><textarea id="msg" rows="4"></textarea><span class="err"></span></div>
+<button class="btn" type="submit">Send message</button>
+<div id="ok">✅ Thanks! We’ll be in touch shortly.</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Stance Cars. Built low. Built right.</footer>
+
+<script>
+const links=document.getElementById('links');
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('123 Example Street, Your City, South Africa');
+
+// Accordion
+const items=[...document.querySelectorAll('.item')];
+function fit(it){it.querySelector('.a').style.maxHeight=it.classList.contains('open')?it.querySelector('.a').scrollHeight+'px':'0'}
+items.forEach(it=>{
+  it.querySelector('.q').onclick=()=>{
+    const was=it.classList.contains('open');
+    items.forEach(o=>{o.classList.remove('open');fit(o)});
+    if(!was){it.classList.add('open');fit(it)}
+  };
+  fit(it);
+});
+addEventListener('resize',()=>items.forEach(fit));
+
+// Active link
+const secs=[...document.querySelectorAll('main section')];
+addEventListener('scroll',()=>{
+  const y=scrollY+120;let cur=secs[0].id;
+  secs.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+  links.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+
+// Reveal + counters
+function count(el){
+  const t=+el.dataset.count;let n=0;const step=Math.max(1,Math.ceil(t/50));
+  const id=setInterval(()=>{n=Math.min(t,n+step);el.textContent=n;if(n>=t)clearInterval(id)},30);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){count(e.target);co.unobserve(e.target)}
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// Form validation
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();let valid=true;
+  const check=(id,ok,msg)=>{
+    document.getElementById(id).parentElement.querySelector('.err').textContent=ok?'':msg;
+    if(!ok)valid=false;
+  };
+  check('name',name.value.trim().length>1,'Please enter your name.');
+  check('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value),'Enter a valid email.');
+  check('phone',phone.value===''||/^[+\d\s()-]{7,}$/.test(phone.value),'Enter a valid phone number.');
+  check('msg',msg.value.trim().length>4,'Please write a short message.');
+  if(valid){
+    document.getElementById('ok').style.display='block';
+    e.target.reset();
+    setTimeout(()=>document.getElementById('ok').style.display='none',6000);
+  }
+});
+</script>
+</body>
+</html>
